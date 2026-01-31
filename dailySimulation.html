@@ -22,24 +22,28 @@
     setTimeout(() => show("☕ 7:45 AM — Coffee and breakfast"), 2400);
     setTimeout(() => show("🚗 8:30 AM — Commute / travel"), 3600);
     setTimeout(() => show("💻 9:00 AM — Focus work session"), 4800);
-    setTimeout(() => show("🍽️ 12:00 PM — Lunch break"), 6000);
-    setTimeout(() => show("📚 6:00 PM — Homework / studying"), 7200);
+    setTimeout(() => show("🍽️ 12:00 PM — Lunch break + short walk"), 6000);
+    setTimeout(() => show("📚 6:00 PM — Homework / studying (JavaScript time)"), 7200);
 
-    // ---- Twist: random surprise mood that happens at a random time ----
+    // Twist: random surprise mood at a random time
     const surprises = [
-        "✨ Surprise: I feel super motivated and finish early!",
-        "⚠️ Surprise: Something breaks and I lose time!",
-        "🎉 Surprise: Good news comes in and boosts my mood!",
-        "🛟 Surprise: A friend helps me and saves the day!"
+        { text: "✨ Surprise: I feel super motivated and finish early!", extra: 2000 },
+        { text: "⚠️ Surprise: Something breaks and I lose time!", extra: 3500 },
+        { text: "🎉 Surprise: Good news comes in and boosts my mood!", extra: 2500 },
+        { text: "🛟 Surprise: A friend helps me and saves the day!", extra: 4500 }
     ];
 
-    const randomSurprise = surprises[Math.floor(Math.random() * surprises.length)];
+    const randomPick = surprises[Math.floor(Math.random() * surprises.length)];
+    const randomJitter = Math.floor(Math.random() * 1500); // adds extra randomness
 
-    // Random delay for surprise: between 2000 and 5000 ms after 6:00 PM event starts
-    const randomExtraDelay = Math.floor(Math.random() * 3000) + 2000; // 2000–5000
+    const surpriseDelay = 7200 + randomPick.extra + randomJitter;
 
-    setTimeout(() => show(randomSurprise), 7200 + randomExtraDelay);
+    setTimeout(() => show(randomPick.text), surpriseDelay);
+
+    // End-of-day message after surprise
+    setTimeout(() => show("🌙 10:30 PM — Wind down, plan tomorrow, and sleep"), surpriseDelay + 2000);
 </script>
+
 
 
 </body>
