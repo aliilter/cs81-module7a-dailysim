@@ -16,7 +16,7 @@
         output.textContent = text;
     }
 
-    // 6+ events using setTimeout (sequenced by increasing delay)
+    // Main sequence (6+ activities)
     setTimeout(() => show("⏰ 7:00 AM — Wake up and check my phone"), 0);
     setTimeout(() => show("🚿 7:15 AM — Shower + get ready"), 1200);
     setTimeout(() => show("☕ 7:45 AM — Coffee and breakfast"), 2400);
@@ -24,7 +24,23 @@
     setTimeout(() => show("💻 9:00 AM — Focus work session"), 4800);
     setTimeout(() => show("🍽️ 12:00 PM — Lunch break"), 6000);
     setTimeout(() => show("📚 6:00 PM — Homework / studying"), 7200);
+
+    // ---- Twist: random surprise mood that happens at a random time ----
+    const surprises = [
+        "✨ Surprise: I feel super motivated and finish early!",
+        "⚠️ Surprise: Something breaks and I lose time!",
+        "🎉 Surprise: Good news comes in and boosts my mood!",
+        "🛟 Surprise: A friend helps me and saves the day!"
+    ];
+
+    const randomSurprise = surprises[Math.floor(Math.random() * surprises.length)];
+
+    // Random delay for surprise: between 2000 and 5000 ms after 6:00 PM event starts
+    const randomExtraDelay = Math.floor(Math.random() * 3000) + 2000; // 2000–5000
+
+    setTimeout(() => show(randomSurprise), 7200 + randomExtraDelay);
 </script>
+
 
 </body>
 </html>
